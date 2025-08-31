@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+  # Django backend
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+  # Postgres database
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: neural_trader
+      POSTGRES_USER: trader
+      POSTGRES_PASSWORD: traderpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Adminer (DB GUI)
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  # React + Vite frontend
+  frontend:
+    build:
+      context: ./frontend   # 👈 path to your Vite project
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - web
+
+volumes:
+  postgres_data:

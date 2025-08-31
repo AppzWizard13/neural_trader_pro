@@ -1,0 +1,4 @@
+INFO 2025-08-31 19:18:23,897 autoreload 7 140114979638144 Watching for file changes with StatReloader
+INFO 2025-08-31 19:33:04,735 autoreload 7 140114979638144 /app/neural_trader_pro/settings.py changed, reloading.
+INFO 2025-08-31 19:33:05,585 autoreload 9 128359295871872 Watching for file changes with StatReloader
+INFO 2025-08-31 19:35:41,414 autoreload 9 128359295871872 /app/neural_trader_pro/settings.py changed, reloading.
